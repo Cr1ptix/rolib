@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "rolibrary": {
+      "command": "C:\\RoLibrary\\rolibrary-bridge.exe"
+    }
+  }
+}

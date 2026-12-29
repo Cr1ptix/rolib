@@ -1,0 +1,13 @@
+{
+  "name": "rolibrary",
+  "displayName": "RoLibrary",
+  "version": "1.9.1",
+  "description": "Ready-made Roblox Studio assets (UIs, maps, lobbies, models, VFX), RoLibrary Knowledge, reference pictures, the Game Coach, animations, review agents and a Luau code check.",
+  "author": {
+    "name": "RoLibrary",
+    "email": "support@rolibrary.com",
+    "url": "https://rolibrary.com"
+  },
+  "homepage": "https://rolibrary.com",
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -1,0 +1,27 @@
+{
+  "description": "RoLibrary Roblox check: scans every .lua/.luau file Claude writes or edits for well-known Roblox mistakes (deprecated APIs, unvalidated remotes, unsafe DataStore and ProcessReceipt code, leaks, client-owned currency) and feeds the findings back so Claude fixes them. One command line runs the POSIX sh engine under bash/sh and the PowerShell engine under PowerShell; see hooks/README.md.",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo `# <#` >/dev/null; sh \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/rolibrary-check.sh\"; exit $? #> >$null; powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/rolibrary-check.ps1\"; exit $LASTEXITCODE",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'RoLibrary is installed. For Roblox work in this chat (models, maps, UI, effects, animations, sounds, scripts, game ideas) start with the RoLibrary tools and follow the instructions of the RoLibrary MCP server. For work that is not about Roblox, ignore this note.'"
+          }
+        ]
+      }
+    ]
+  }
+}

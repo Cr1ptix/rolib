@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "rolibrary": {
+      "command": "${CLAUDE_PLUGIN_ROOT}/rolibrary-bridge.exe",
+      "args": []
+    }
+  }
+}
